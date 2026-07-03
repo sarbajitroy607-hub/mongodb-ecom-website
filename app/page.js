@@ -1,12 +1,15 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useCart } from "@/components/CartProvider";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusMessage, setStatusMessage] = useState("Discover new products and search with AI.");
+  const { addItem } = useCart();
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -57,7 +60,7 @@ export default function Home() {
         return;
       }
 
-      setProducts(Array.isArray(data.products) ? data.products : data);
+      setProducts(Array.isArray(data.products) ? data.products : data.products || []);
       setStatusMessage(data?.success === false ? data?.error || "No products found." : "Showing AI search results.");
     } catch (error) {
       console.error("Error during AI search:", error);
@@ -83,36 +86,39 @@ export default function Home() {
         <section className="mb-10 overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-8 shadow-[0_35px_120px_rgba(15,23,42,0.08)] backdrop-blur-xl">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600">Curated collection</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600">Noida Society Marketplace</p>
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-                A beautiful shopping experience with AI-driven search.
+                Your community marketplace for society shopping in Noida.
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
-                Browse products, search instantly, and discover relevant items faster with smart search results.
+                Buy, browse, and search community products with AI-powered discovery for faster results.
               </p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-[1fr_auto]">
-                <label className="sr-only" htmlFor="product-search">
-                  Search products
-                </label>
-                <div className="relative">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="relative flex-1 min-w-0">
                   <input
                     id="product-search"
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     onKeyDown={(event) => event.key === "Enter" && handleSearch()}
-                    placeholder="Search by name, category, or AI prompt"
+                    placeholder="Search by item, category, or society need"
                     className="h-14 w-full rounded-full border border-slate-300 bg-white/90 px-5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleSearch}
-                  className="inline-flex h-14 items-center justify-center rounded-full bg-slate-950 px-8 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="click-press inline-flex h-14 items-center justify-center rounded-full bg-slate-950 px-8 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
                   Search
                 </button>
+                <Link
+                  href="/checkout"
+                  className="click-press inline-flex h-14 items-center justify-center rounded-full border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-950 transition hover:border-emerald-500 hover:text-emerald-700"
+                >
+                  Checkout
+                </Link>
               </div>
 
               <p className="mt-4 text-sm text-slate-500">{statusMessage}</p>
@@ -122,12 +128,12 @@ export default function Home() {
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
                 <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">Product count</p>
                 <p className="mt-4 text-3xl font-bold text-slate-950">{products.length}</p>
-                <p className="mt-2 text-sm text-slate-500">Available products in your collection.</p>
+                <p className="mt-2 text-sm text-slate-500">Available products in your society marketplace.</p>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
                 <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">AI search</p>
                 <p className="mt-4 text-3xl font-bold text-slate-950">Fast results</p>
-                <p className="mt-2 text-sm text-slate-500">Search smarter with prompts and categories.</p>
+                <p className="mt-2 text-sm text-slate-500">Search smarter with prompts and homegrown products.</p>
               </div>
             </div>
           </div>
@@ -148,12 +154,12 @@ export default function Home() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white p-12 text-center text-slate-600 shadow-sm">
+          <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white p-12 text-center text-slate-600 shadow-sm" id="products">
             <p className="text-xl font-semibold text-slate-900">No products found</p>
             <p className="mt-3 text-sm text-slate-500">Try a different search term or browse the collection manually.</p>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" id="products">
             {filteredProducts.map((product) => (
               <article
                 key={product._id}
@@ -186,11 +192,22 @@ export default function Home() {
 
                   <p className="text-sm leading-6 text-slate-600">{product.description}</p>
 
-                  <div className="mt-auto flex items-center justify-between gap-4">
+                  <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-2xl font-bold text-slate-950">${Number(product.price || 0).toFixed(2)}</span>
-                    <button className="rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
-                      Add to cart
-                    </button>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href={`/product/${product._id}`}
+                        className="click-press rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:border-emerald-500 hover:text-emerald-700"
+                      >
+                        View details
+                      </Link>
+                      <button
+                        onClick={() => addItem(product)}
+                        className="button-add-to-cart click-press rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+                      >
+                        Add to cart
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

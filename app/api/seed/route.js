@@ -433,6 +433,42 @@ export async function GET() {
     image: "https://picsum.photos/500/300?random=60",
     category: "Clothing"
 },
+{
+  title: "PlayStation 5",
+  description: "The PlayStation 5 delivers next-generation gaming with an ultra-fast custom SSD, ray tracing, 4K gaming support, and the immersive DualSense wireless controller. Perfect for players seeking high performance and exclusive titles.",
+  price: 499.99,
+  image: "https://picsum.photos/500/300?random=61",
+  category: "Gaming Console"
+},
+{
+  title: "PlayStation 5 Pro",
+  description: "The PlayStation 5 Pro is an upgraded version of the PS5 featuring enhanced GPU performance, improved ray tracing, AI-powered upscaling, and smoother 4K gameplay for demanding gamers.",
+  price: 699.99,
+  image: "https://picsum.photos/500/300?random=62",
+  category: "Gaming Console"
+},
+{
+  title: "PlayStation 6",
+  description: "The PlayStation 6 is Sony's next-generation gaming console, offering cutting-edge graphics, lightning-fast load times, advanced AI features, and support for immersive 8K gaming experiences.",
+  price: 799.99,
+  image: "https://picsum.photos/500/300?random=63",
+  category: "Gaming Console"
+},
+{
+  title: "PlayStation 4",
+  description: "The PlayStation 4 is a popular gaming console featuring a vast game library, Full HD gaming, online multiplayer, and multimedia entertainment at an affordable price.",
+  price: 299.99,
+  image: "https://picsum.photos/500/300?random=64",
+  category: "Gaming Console"
+},
+{
+  title: "PlayStation 3",
+  description: "The PlayStation 3 is a classic gaming console known for its Blu-ray support, online gaming, multimedia capabilities, and an extensive collection of iconic games.",
+  price: 199.99,
+  image: "https://picsum.photos/500/300?random=65",
+  category: "Gaming Console"
+},
+
         ]);
 
         return Response.json({
