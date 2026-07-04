@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { CartProvider } from "@/components/CartProvider";
+import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -45,6 +46,9 @@ export default function RootLayout({ children }) {
                 <Link href="/about" className="click-press transition hover:text-slate-900">
                   About
                 </Link>
+                <Link href="/credits" className="click-press transition hover:text-slate-900">
+                  Credits
+                </Link>
                 <a href="#products" className="click-press transition hover:text-slate-900">
                   Products
                 </a>
@@ -58,7 +62,7 @@ export default function RootLayout({ children }) {
               </Link>
             </div>
           </header>
-          {children}
+          <PageTransition>{children}</PageTransition>
         </CartProvider>
       </body>
     </html>

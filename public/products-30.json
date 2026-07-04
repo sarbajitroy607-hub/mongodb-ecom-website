@@ -1,0 +1,212 @@
+[
+  {
+    "title": "Aurora Headphones",
+    "description": "Wireless over-ear headphones with rich bass and smart noise cancellation.",
+    "price": 129.99,
+    "image": "https://picsum.photos/500/300?random=201",
+    "category": "Electronics"
+  },
+  {
+    "title": "Nova Backpack",
+    "description": "Water-resistant backpack with laptop sleeve and multiple compartments.",
+    "price": 74.99,
+    "image": "https://picsum.photos/500/300?random=202",
+    "category": "Bags"
+  },
+  {
+    "title": "Luna Running Shoes",
+    "description": "Breathable running shoes with cushioned support for daily workouts.",
+    "price": 94.99,
+    "image": "https://picsum.photos/500/300?random=203",
+    "category": "Shoes"
+  },
+  {
+    "title": "Velora Coffee Mug",
+    "description": "Double-wall insulated mug designed for home and office use.",
+    "price": 19.99,
+    "image": "https://picsum.photos/500/300?random=204",
+    "category": "Home"
+  },
+  {
+    "title": "Cedar Desk Lamp",
+    "description": "Adjustable LED desk lamp with touch control and warm lighting.",
+    "price": 34.99,
+    "image": "https://picsum.photos/500/300?random=205",
+    "category": "Home"
+  },
+  {
+    "title": "Mira Smart Watch",
+    "description": "Fitness tracker with heart-rate monitoring and splash-resistant design.",
+    "price": 159.99,
+    "image": "https://picsum.photos/500/300?random=206",
+    "category": "Electronics"
+  },
+  {
+    "title": "Orion Blender",
+    "description": "Powerful blender for smoothies, soups, and everyday meal prep.",
+    "price": 89.99,
+    "image": "https://picsum.photos/500/300?random=207",
+    "category": "Home Appliances"
+  },
+  {
+    "title": "Zara Hoodie",
+    "description": "Soft fleece hoodie with a relaxed fit for casual wear.",
+    "price": 54.99,
+    "image": "https://picsum.photos/500/300?random=208",
+    "category": "Clothing"
+  },
+  {
+    "title": "Echo Wireless Speaker",
+    "description": "Portable Bluetooth speaker with crisp sound and long battery life.",
+    "price": 69.99,
+    "image": "https://picsum.photos/500/300?random=209",
+    "category": "Electronics"
+  },
+  {
+    "title": "Pixel Camera Tripod",
+    "description": "Sturdy tripod for smartphones and compact cameras.",
+    "price": 29.99,
+    "image": "https://picsum.photos/500/300?random=210",
+    "category": "Photography"
+  },
+  {
+    "title": "Harbor Tote Bag",
+    "description": "Minimalist tote bag with durable canvas and roomy inner pocket.",
+    "price": 39.99,
+    "image": "https://picsum.photos/500/300?random=211",
+    "category": "Bags"
+  },
+  {
+    "title": "Sage Throw Blanket",
+    "description": "Soft knit blanket for cozy nights and living room décor.",
+    "price": 44.99,
+    "image": "https://picsum.photos/500/300?random=212",
+    "category": "Home"
+  },
+  {
+    "title": "Pine Laptop Stand",
+    "description": "Foldable aluminum stand that improves posture and airflow.",
+    "price": 24.99,
+    "image": "https://picsum.photos/500/300?random=213",
+    "category": "Accessories"
+  },
+  {
+    "title": "Crest Gaming Chair",
+    "description": "Ergonomic chair with lumbar support and adjustable armrests.",
+    "price": 219.99,
+    "image": "https://picsum.photos/500/300?random=214",
+    "category": "Furniture"
+  },
+  {
+    "title": "Ridge Water Bottle",
+    "description": "Insulated stainless steel bottle that keeps drinks cold longer.",
+    "price": 22.99,
+    "image": "https://picsum.photos/500/300?random=215",
+    "category": "Lifestyle"
+  },
+  {
+    "title": "Atlas Travel Pillow",
+    "description": "Soft travel pillow designed for flights, trains, and road trips.",
+    "price": 18.99,
+    "image": "https://picsum.photos/500/300?random=216",
+    "category": "Travel"
+  },
+  {
+    "title": "Halo Desk Organizer",
+    "description": "Modern organizer for pens, cables, and notebooks on your desk.",
+    "price": 27.99,
+    "image": "https://picsum.photos/500/300?random=217",
+    "category": "Accessories"
+  },
+  {
+    "title": "Vista Yoga Mat",
+    "description": "Non-slip yoga mat with extra cushioning for comfortable sessions.",
+    "price": 31.99,
+    "image": "https://picsum.photos/500/300?random=218",
+    "category": "Fitness"
+  },
+  {
+    "title": "North Face Cap",
+    "description": "Adjustable cap with breathable fabric for everyday wear.",
+    "price": 16.99,
+    "image": "https://picsum.photos/500/300?random=219",
+    "category": "Accessories"
+  },
+  {
+    "title": "Fjord Bluetooth Earbuds",
+    "description": "Compact earbuds with clear sound and secure in-ear fit.",
+    "price": 59.99,
+    "image": "https://picsum.photos/500/300?random=220",
+    "category": "Electronics"
+  },
+  {
+    "title": "Quartz Wall Clock",
+    "description": "Minimalist wall clock perfect for modern interiors.",
+    "price": 29.99,
+    "image": "https://picsum.photos/500/300?random=221",
+    "category": "Home Decor"
+  },
+  {
+    "title": "Pico Air Fryer",
+    "description": "Compact fryer for fast, healthy meals with less oil.",
+    "price": 79.99,
+    "image": "https://picsum.photos/500/300?random=222",
+    "category": "Home Appliances"
+  },
+  {
+    "title": "Dune Portable Fan",
+    "description": "Rechargeable fan with quiet operation and adjustable settings.",
+    "price": 36.99,
+    "image": "https://picsum.photos/500/300?random=223",
+    "category": "Home Appliances"
+  },
+  {
+    "title": "Flare Sneakers",
+    "description": "Stylish sneakers for casual wear and weekend outings.",
+    "price": 84.99,
+    "image": "https://picsum.photos/500/300?random=224",
+    "category": "Shoes"
+  },
+  {
+    "title": "Koa Casual Shirt",
+    "description": "Soft cotton shirt with a relaxed fit and easy care design.",
+    "price": 42.99,
+    "image": "https://picsum.photos/500/300?random=225",
+    "category": "Clothing"
+  },
+  {
+    "title": "Lumen LED Bulb",
+    "description": "Energy-saving smart bulb with adjustable brightness and color.",
+    "price": 14.99,
+    "image": "https://picsum.photos/500/300?random=226",
+    "category": "Smart Home"
+  },
+  {
+    "title": "Tide Laundry Basket",
+    "description": "Durable fabric basket for tidy laundry storage.",
+    "price": 21.99,
+    "image": "https://picsum.photos/500/300?random=227",
+    "category": "Home"
+  },
+  {
+    "title": "Nori Throw Pillow",
+    "description": "Plush pillow cover that adds comfort and style to any room.",
+    "price": 24.99,
+    "image": "https://picsum.photos/500/300?random=228",
+    "category": "Home Decor"
+  },
+  {
+    "title": "Vega Fitness Bands",
+    "description": "Set of premium resistance bands for strength and mobility training.",
+    "price": 26.99,
+    "image": "https://picsum.photos/500/300?random=229",
+    "category": "Fitness"
+  },
+  {
+    "title": "Stone Travel Case",
+    "description": "Hard-shell carry-on case with smooth spinner wheels.",
+    "price": 99.99,
+    "image": "https://picsum.photos/500/300?random=230",
+    "category": "Travel"
+  }
+]

@@ -87,7 +87,8 @@ export default function Home() {
           <div className="grid gap-8 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600">Noida Society Marketplace</p>
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+              <p className="mt-3 text-sm font-medium text-slate-500">Crafted by Sarba</p>
+              <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                 Your community marketplace for society shopping in Noida.
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">

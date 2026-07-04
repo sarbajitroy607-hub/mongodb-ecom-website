@@ -1,15 +1,20 @@
-import connectDB from "@/lib/db";
+﻿import connectDB from "@/lib/db";
 import Product from "@/models/product";
+import { createEmbedding } from "@/lib/embeddings";
+
+async function generateVectorEmbedding(text) {
+    const embedding = createEmbedding(text);
+    console.log(`✓ Generated local embedding (${embedding.length} dimensions)`);
+    console.log(`   Preview: ${embedding.slice(0, 8).join(", ")}`);
+    return embedding;
+}
 
 export async function GET() {
     try {
         await connectDB();
-
         await Product.deleteMany({});
 
-        await Product.insertMany([
-
-            // Your 40 product objects go here
+        const products = [
              {
     title: "Blue Sneakers",
     description: "Comfortable blue sneakers for everyday wear",
@@ -469,7 +474,190 @@ export async function GET() {
   category: "Gaming Console"
 },
 
-        ]);
+{
+  title: "DJI Air 3S Drone",
+  description: "The DJI Air 3S is a premium camera drone featuring dual cameras, intelligent obstacle avoidance, 4K HDR video recording, extended flight time, and advanced tracking modes for professional aerial photography and videography.",
+  price: 1099.99,
+  image: "https://picsum.photos/500/300?random=66",
+  category: "Drone"
+},
+
+{
+  title: "Samsung Odyssey OLED G9 Monitor",
+  description: "The Samsung Odyssey OLED G9 is an ultra-wide curved gaming monitor offering a stunning OLED display, ultra-fast refresh rate, HDR support, and immersive visuals for gaming and professional multitasking.",
+  price: 1499.99,
+  image: "https://picsum.photos/500/300?random=67",
+  category: "Monitor"
+},
+
+{
+  title: "Apple MacBook Pro 16-inch",
+  description: "The Apple MacBook Pro 16-inch delivers exceptional performance with Apple's powerful silicon chip, Liquid Retina XDR display, long-lasting battery life, and advanced thermal design for creative professionals.",
+  price: 2499.99,
+  image: "https://picsum.photos/500/300?random=68",
+  category: "Laptop"
+},
+
+{
+  title: "Canon EOS R6 Mark II",
+  description: "The Canon EOS R6 Mark II is a full-frame mirrorless camera designed for photographers and filmmakers, featuring high-speed continuous shooting, 4K video recording, advanced autofocus, and excellent low-light performance.",
+  price: 1999.99,
+  image: "https://picsum.photos/500/300?random=69",
+  category: "Camera"
+},
+
+{
+  title: "Bose QuietComfort Ultra Headphones",
+  description: "The Bose QuietComfort Ultra Headphones provide industry-leading noise cancellation, immersive spatial audio, premium comfort, and crystal-clear voice calls for music lovers and frequent travelers.",
+  price: 429.99,
+  image: "https://picsum.photos/500/300?random=70",
+  category: "Audio"
+},
+
+{
+  title: "Garmin Fenix 8 Smartwatch",
+  description: "The Garmin Fenix 8 is a rugged multisport smartwatch featuring GPS navigation, health monitoring, long battery life, offline maps, and advanced fitness tracking for outdoor enthusiasts.",
+  price: 999.99,
+  image: "https://picsum.photos/500/300?random=71",
+  category: "Wearable"
+},
+
+{
+  title: "Dyson V15 Detect Cordless Vacuum",
+  description: "The Dyson V15 Detect is a powerful cordless vacuum cleaner equipped with laser dust detection, intelligent suction adjustment, advanced HEPA filtration, and up to 60 minutes of runtime.",
+  price: 749.99,
+  image: "https://picsum.photos/500/300?random=72",
+  category: "Home Appliance"
+},
+
+{
+  title: "Ninja Foodi Dual Zone Air Fryer",
+  description: "The Ninja Foodi Dual Zone Air Fryer allows you to cook two different meals simultaneously with independent temperature controls, rapid air circulation, and multiple cooking functions.",
+  price: 229.99,
+  image: "https://picsum.photos/500/300?random=73",
+  category: "Kitchen Appliance"
+},
+
+{
+  title: "Secretlab TITAN Evo Gaming Chair",
+  description: "The Secretlab TITAN Evo Gaming Chair combines premium materials, adjustable lumbar support, magnetic memory foam head pillow, and ergonomic comfort for extended gaming and work sessions.",
+  price: 549.99,
+  image: "https://picsum.photos/500/300?random=74",
+  category: "Gaming Furniture"
+},
+
+{
+  title: "GoPro HERO13 Black",
+  description: "The GoPro HERO13 Black is a rugged action camera capable of recording ultra-high-definition video, advanced image stabilization, waterproof performance, and versatile mounting for every adventure.",
+  price: 499.99,
+  image: "https://picsum.photos/500/300?random=75",
+  category: "Action Camera"
+},
+{
+  title: "Classic Men's Slim Fit Denim Jacket",
+  description: "A stylish slim fit denim jacket crafted from premium cotton fabric with durable stitching, button-front closure, and multiple pockets. Perfect for casual outings, travel, and everyday wear throughout the year.",
+  price: 69.99,
+  image: "https://picsum.photos/500/300?random=76",
+  category: "Clothing"
+},
+
+{
+  title: "Women's Floral Summer Maxi Dress",
+  description: "An elegant floral maxi dress made from lightweight breathable fabric featuring a flowing silhouette, adjustable shoulder straps, and a comfortable fit that's perfect for vacations, parties, and summer events.",
+  price: 54.99,
+  image: "https://picsum.photos/500/300?random=77",
+  category: "Clothing"
+},
+
+{
+  title: "Premium Cotton Oversized Graphic T-Shirt",
+  description: "This oversized graphic t-shirt is made from 100% premium cotton for superior comfort. It features a modern relaxed fit, vibrant printed artwork, and reinforced stitching for long-lasting everyday wear.",
+  price: 29.99,
+  image: "https://picsum.photos/500/300?random=78",
+  category: "Clothing"
+},
+
+{
+  title: "Men's Stretch Slim Fit Chino Pants",
+  description: "Comfortable slim fit chino pants designed with stretch cotton fabric, wrinkle-resistant material, and a modern tapered cut suitable for office wear, casual outings, and formal occasions.",
+  price: 49.99,
+  image: "https://picsum.photos/500/300?random=79",
+  category: "Clothing"
+},
+
+{
+  title: "Women's Oversized Knit Cardigan Sweater",
+  description: "A cozy oversized cardigan featuring a soft knitted texture, open front design, ribbed cuffs, and spacious pockets. Ideal for layering during chilly weather while maintaining a fashionable appearance.",
+  price: 64.99,
+  image: "https://picsum.photos/500/300?random=80",
+  category: "Clothing"
+},
+
+{
+  title: "Men's Waterproof Hooded Winter Parka",
+  description: "Designed for cold weather, this insulated winter parka features a waterproof outer shell, adjustable hood, fleece-lined interior, multiple storage pockets, and windproof construction for maximum warmth.",
+  price: 149.99,
+  image: "https://picsum.photos/500/300?random=81",
+  category: "Clothing"
+},
+
+{
+  title: "Women's High Waist Straight Leg Jeans",
+  description: "Fashionable high-waist jeans crafted from premium stretch denim with a straight leg fit, durable construction, and timeless style that pairs effortlessly with casual and formal outfits.",
+  price: 59.99,
+  image: "https://picsum.photos/500/300?random=82",
+  category: "Clothing"
+},
+
+{
+  title: "Luxury Cashmere Blend Crew Neck Sweater",
+  description: "A premium cashmere blend sweater offering exceptional softness, warmth, and breathability. Designed with a classic crew neck and ribbed detailing for a sophisticated everyday look.",
+  price: 89.99,
+  image: "https://picsum.photos/500/300?random=83",
+  category: "Clothing"
+},
+
+{
+  title: "Men's Athletic Performance Training Shorts",
+  description: "Lightweight performance shorts featuring moisture-wicking fabric, breathable mesh panels, elastic waistband, and zippered pockets for comfort during workouts, running, and sports activities.",
+  price: 34.99,
+  image: "https://picsum.photos/500/300?random=84",
+  category: "Clothing"
+},
+
+{
+  title: "Women's Quilted Lightweight Puffer Jacket",
+  description: "A stylish lightweight puffer jacket with premium insulation, water-resistant fabric, full-zip closure, and compact packable design for travel, outdoor adventures, and everyday winter wear.",
+  price: 99.99,
+  image: "https://picsum.photos/500/300?random=85",
+  category: "Clothing"
+}
+
+
+        ];
+
+        console.log(`\n🚀 Starting database seed with ${products.length} products...\n`);
+        const productsWithEmbeddings = [];
+
+        for (let i = 0; i < products.length; i += 1) {
+            const product = products[i];
+            console.log(`[${i + 1}/${products.length}] Processing: ${product.title}`);
+
+            const embedding = await generateVectorEmbedding(
+                `${product.title} ${product.description} ${product.category}`
+            );
+
+            productsWithEmbeddings.push(
+                embedding ? { ...product, embedding } : product
+            );
+
+            if (i < products.length - 1) {
+                await new Promise((resolve) => setTimeout(resolve, 300));
+            }
+        }
+
+        console.log(`\n✓ Embedding complete. Inserting ${productsWithEmbeddings.length} products into database...\n`);
+        await Product.insertMany(productsWithEmbeddings);
 
         return Response.json({
             success: true,

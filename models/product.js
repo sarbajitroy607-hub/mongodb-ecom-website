@@ -7,6 +7,10 @@ const productSchema = new mongoose.Schema(
     price: Number,
     image: String,
     category: String,
+    embedding: {
+      type: [Number],
+      default: [],
+    },
   },
   { timestamps: true }
 );
